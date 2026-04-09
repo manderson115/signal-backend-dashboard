@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<!-- saved from url=(0073)file:///Users/matthewanderson/Downloads/uncommon_dashboard_wireframe.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uncommon — Backend Dashboard Wireframe &amp; Developer Brief</title>
+<link href="./Uncommon_Backend Dashboard Wireframe &amp; Developer Brief_files/css2" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#111111;--ink-mid:#444444;--ink-soft:#777777;
+  --yellow:#F0C040;--yellow-dark:#C9943A;--yellow-light:#FDF6DC;
+  --off-white:#F7F6F0;--white:#FFFFFF;
+  --border:rgba(17,17,17,0.1);--border-strong:rgba(17,17,17,0.22);
+  --serif:'Instrument Serif',Georgia,serif;--sans:'DM Sans',system-ui,sans-serif;
+  --s1:#9B8EC4;--s2:#4A90D9;--s3:#2176AE;--s4:#F0C040;
+  --s5:#E8943A;--s6:#E8943A;--s7:#E8943A;--s8:#2D7D46;--s9:#888780;
+  --anno-bg:#E8F3FB;--anno-border:#B5D4F4;--anno-text:#0C447C;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:#EDEDEA;color:var(--ink);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+/* ANNO SYSTEM */
+.anno{background:var(--anno-bg);border:1px solid var(--anno-border);border-left:3px solid var(--anno-text);padding:10px 14px;font-size:12px;color:var(--anno-text);line-height:1.55;border-radius:0 3px 3px 0;margin:10px 0}
+.anno strong{font-weight:500;display:block;margin-bottom:3px}
+.section-break{border:none;border-top:2px dashed var(--anno-border);margin:2rem 0;position:relative}
+.section-break::after{content:attr(data-label);position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#EDEDEA;padding:0 12px;font-size:11px;font-weight:500;color:var(--anno-text);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+.brief-header{background:var(--ink);color:var(--white);padding:1.5rem 2rem;border-radius:6px;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.brief-title{font-family:var(--serif);font-size:1.4rem;color:var(--white)}
+.brief-meta{font-size:12px;color:rgba(255,255,255,0.45);margin-top:.25rem;line-height:1.6}
+.brief-badge{background:var(--yellow);color:var(--ink);font-size:11px;font-weight:500;padding:4px 10px;border-radius:3px;letter-spacing:.05em;white-space:nowrap}
+
+/* DASHBOARD SHELL */
+.dash-shell{background:var(--white);border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.dash-topbar{background:var(--ink);padding:.875rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.dash-logo{font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--white)}
+.dash-logo span{color:var(--yellow)}
+.dash-user{display:flex;align-items:center;gap:10px}
+.dash-avatar{width:30px;height:30px;border-radius:50%;background:var(--yellow);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--ink)}
+.dash-username{font-size:12px;color:rgba(255,255,255,0.55)}
+.dash-view-toggle{display:flex;gap:6px}
+.view-btn{font-size:11px;font-weight:500;padding:4px 10px;border-radius:3px;cursor:pointer;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.55);background:transparent}
+.view-btn.active{background:var(--yellow);color:var(--ink);border-color:var(--yellow)}
+
+.dash-body{display:grid;grid-template-columns:200px 1fr;min-height:600px}
+
+/* SIDEBAR */
+.dash-sidebar{background:#1A1A1A;padding:1.25rem 0;border-right:1px solid rgba(255,255,255,0.06)}
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-label{font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);padding:0 1.25rem;margin-bottom:.5rem}
+.sidebar-item{display:flex;align-items:center;justify-content:space-between;padding:.5rem 1.25rem;font-size:13px;color:rgba(255,255,255,0.5);cursor:pointer;transition:all .15s}
+.sidebar-item:hover{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.8)}
+.sidebar-item.active{background:rgba(240,192,64,0.12);color:var(--yellow);border-right:2px solid var(--yellow)}
+.sidebar-count{font-size:11px;font-weight:500;background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.4);padding:2px 6px;border-radius:10px}
+.sidebar-count.urgent{background:rgba(232,71,63,0.3);color:#F09595}
+
+/* MAIN CONTENT */
+.dash-main{background:var(--off-white);padding:1.5rem}
+
+/* TOP STATS */
+.stats-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:1.5rem}
+.stat-card{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1rem;text-align:center}
+.stat-num{font-family:var(--serif);font-size:1.75rem;color:var(--ink);line-height:1;margin-bottom:.25rem}
+.stat-label{font-size:11px;color:var(--ink-soft);line-height:1.3}
+.stat-card.urgent .stat-num{color:#E8473F}
+
+/* FILTER BAR */
+.filter-bar{display:flex;align-items:center;gap:10px;margin-bottom:1rem;flex-wrap:wrap}
+.filter-label{font-size:12px;color:var(--ink-soft);font-weight:500}
+.filter-btn{font-size:11px;padding:4px 10px;border:1px solid var(--border-strong);border-radius:3px;cursor:pointer;background:var(--white);color:var(--ink-mid)}
+.filter-btn.active{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.search-input{margin-left:auto;font-size:12px;padding:5px 10px;border:1px solid var(--border-strong);border-radius:3px;background:var(--white);color:var(--ink);width:180px}
+
+/* PIPELINE TABLE */
+.pipeline-table{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.pipeline-table th{background:var(--ink);color:var(--white);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.625rem 1rem;text-align:left}
+.pipeline-table td{padding:.75rem 1rem;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink-mid);vertical-align:middle}
+.pipeline-table tr:last-child td{border-bottom:none}
+.pipeline-table tr:hover td{background:#FAFAF8;cursor:pointer}
+
+/* PRE/POST CONVERSION SECTION HEADERS */
+.section-row td{background:#F1EFE8;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding:.375rem 1rem;border-bottom:1px solid var(--border)}
+
+/* STAGE BADGE */
+.stage-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 8px;border-radius:3px;white-space:nowrap}
+.stage-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+
+/* STATUS INDICATORS */
+.status-ok{color:#2D7D46;font-size:11px;font-weight:500}
+.status-warn{color:#C9943A;font-size:11px;font-weight:500}
+.status-alert{color:#E8473F;font-size:11px;font-weight:500}
+.days-badge{font-size:11px;font-weight:500;padding:2px 7px;border-radius:3px}
+.days-ok{background:#EBF5EE;color:#2D7D46}
+.days-warn{background:#FDF6DC;color:#C9943A}
+.days-alert{background:#FCEBEB;color:#E8473F}
+
+/* AGENCY NAME CELL */
+.agency-name{font-weight:500;color:var(--ink);display:block;margin-bottom:2px}
+.agency-contact{font-size:11px;color:var(--ink-soft)}
+
+/* ACTION DOTS */
+.action-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}
+.needs-action{display:flex;align-items:center;gap:5px;font-size:11px;color:#E8473F;font-weight:500}
+.on-track{font-size:11px;color:#2D7D46}
+.quickread-flag{font-size:11px;color:var(--s2);font-weight:500}
+
+/* PROGRESS BAR */
+.phase-progress{display:flex;gap:3px;align-items:center}
+.phase-pip{width:18px;height:6px;border-radius:2px;background:var(--border)}
+.phase-pip.done{background:#2D7D46}
+.phase-pip.active{background:var(--yellow)}
+.phase-pip.pending{background:#DDDDDD}
+
+/* ASSIGNED CGO */
+.cgo-badge{font-size:11px;background:var(--off-white);border:1px solid var(--border);padding:2px 7px;border-radius:3px;color:var(--ink-mid);white-space:nowrap}
+.cgo-unassigned{font-size:11px;color:var(--ink-soft);font-style:italic}
+
+hr.section-break{margin:2rem 0}
+
+/* CLIENT RECORD */
+.record-shell{background:var(--white);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin-top:1.5rem}
+.record-header{background:var(--ink);padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.record-agency{font-family:var(--serif);font-size:1.25rem;color:var(--white)}
+.record-meta{font-size:12px;color:rgba(255,255,255,0.4);margin-top:3px}
+.record-score{text-align:right}
+.record-score-num{font-family:var(--serif);font-size:2rem;color:var(--yellow);line-height:1}
+.record-score-tier{font-size:11px;color:var(--yellow);letter-spacing:.06em;text-transform:uppercase}
+.record-tabs{display:flex;border-bottom:1px solid var(--border);background:var(--white)}
+.record-tab{padding:.75rem 1.25rem;font-size:13px;font-weight:500;color:var(--ink-soft);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s}
+.record-tab.active{color:var(--ink);border-bottom-color:var(--yellow)}
+.record-body{padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.record-col{}
+.record-section-title{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:.75rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+
+/* PHASE STATUS IN RECORD */
+.phase-list{display:flex;flex-direction:column;gap:.5rem}
+.phase-row{display:flex;align-items:center;justify-content:space-between;padding:.625rem .875rem;border:1px solid var(--border);border-radius:3px;background:var(--off-white)}
+.phase-row.complete{border-color:#9FE1CB;background:#EBF5EE}
+.phase-row.in-progress{border-color:#FAC775;background:#FDF6DC}
+.phase-row.not-started{opacity:.6}
+.phase-name{font-size:13px;font-weight:500;color:var(--ink)}
+.phase-date{font-size:11px;color:var(--ink-soft)}
+.phase-check{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0}
+.check-done{background:#2D7D46;color:white}
+.check-active{background:var(--yellow);color:var(--ink)}
+.check-pending{background:#DDDDDD;color:transparent}
+
+/* RESPONSE VIEWER */
+.response-item{margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.response-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.response-q{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:.375rem}
+.response-ai{font-size:12px;color:var(--ink-mid);line-height:1.55;background:var(--off-white);padding:.5rem .75rem;border-radius:3px;border-left:3px solid var(--yellow);margin-bottom:.375rem}
+.response-toggle{font-size:11px;color:var(--s2);cursor:pointer;font-weight:500}
+.response-raw{font-size:12px;color:var(--ink-mid);line-height:1.55;background:#F8F4FF;padding:.5rem .75rem;border-radius:3px;border-left:3px solid var(--s1);margin-top:.375rem;display:none}
+.response-raw.visible{display:block}
+
+/* SIGNAL SUMMARY IN RECORD */
+.signal-domains{display:flex;flex-direction:column;gap:.375rem;margin-bottom:1rem}
+.signal-domain-row{display:flex;align-items:center;gap:.5rem}
+.signal-domain-name{font-size:12px;color:var(--ink-mid);width:180px;flex-shrink:0}
+.signal-bar-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.signal-bar-fill{height:100%;border-radius:3px}
+.signal-score-val{font-size:12px;font-weight:500;color:var(--ink);width:28px;text-align:right}
+.signal-report-link{font-size:12px;color:var(--s2);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:4px;margin-top:.5rem}
+
+/* ACTIVITY FEED */
+.activity-list{display:flex;flex-direction:column;gap:.5rem}
+.activity-item{display:flex;gap:.75rem;align-items:flex-start;font-size:12px}
+.activity-dot{width:8px;height:8px;border-radius:50%;background:var(--border-strong);flex-shrink:0;margin-top:4px}
+.activity-dot.green{background:#2D7D46}
+.activity-dot.yellow{background:var(--yellow)}
+.activity-dot.red{background:#E8473F}
+.activity-dot.blue{background:var(--s2)}
+.activity-text{color:var(--ink-mid);line-height:1.5}
+.activity-time{color:var(--ink-soft);font-size:11px;white-space:nowrap;margin-left:auto}
+
+/* HUBSPOT / WEBHOOK SECTION */
+.webhook-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:1rem}
+.webhook-item{background:var(--off-white);border:1px solid var(--border);border-radius:3px;padding:.75rem 1rem}
+.webhook-trigger{font-size:12px;font-weight:500;color:var(--ink);margin-bottom:.25rem}
+.webhook-action{font-size:11px;color:var(--ink-soft);line-height:1.4}
+
+/* USER MODE SECTION */
+.user-modes{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+.mode-card{border:1px solid var(--border);border-radius:4px;padding:1.25rem;background:var(--white)}
+.mode-card.howard{border-top:3px solid var(--ink)}
+.mode-card.cgo{border-top:3px solid var(--yellow)}
+.mode-title{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:.375rem}
+.mode-role{font-size:11px;color:var(--ink-soft);margin-bottom:.75rem;font-style:italic}
+.mode-feature{font-size:12px;color:var(--ink-mid);padding:.25rem 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem}
+.mode-feature:last-child{border-bottom:none}
+.mode-feature::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ink);flex-shrink:0}
+.mode-card.cgo .mode-feature::before{background:var(--yellow-dark)}
+
+@media(max-width:800px){
+  .dash-body{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  .stats-row{grid-template-columns:repeat(3,1fr)}
+  .record-body{grid-template-columns:1fr}
+  .webhook-grid{grid-template-columns:1fr}
+  .user-modes{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- BRIEF HEADER -->
+<div class="brief-header">
+  <div>
+    <div class="brief-title">Uncommon Backend Dashboard — Wireframe &amp; Developer Brief</div>
+    <div class="brief-meta">Team Uncommon internal tool &nbsp;·&nbsp; Howard (full access) + assigned CGO (filtered) &nbsp;·&nbsp; v1.0</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+    <span class="brief-badge">WIREFRAME</span>
+    <span style="font-size:11px;color:rgba(255,255,255,0.35)">All data is placeholder</span>
+  </div>
+</div>
+
+<div class="anno">
+  <strong>How to read this document</strong>
+  Blue boxes like this are developer annotations — design decisions, logic rules, and technical notes. They don't appear in production. All agency names, scores, and dates shown are placeholder examples only. Toggle interactions on the Response Viewer are live in this wireframe — click "Show original response" to see the raw/AI toggle behavior.
+</div>
+
+<hr class="section-break" data-label="View 1 — Pipeline Dashboard">
+
+<!-- ═══════════════ DASHBOARD SHELL ═══════════════ -->
+<div class="dash-shell">
+
+  <!-- TOP BAR -->
+  <div class="dash-topbar">
+    <div class="dash-logo">Team <span>Uncommon</span> &nbsp;·&nbsp; <span style="color:rgba(255,255,255,0.35);font-weight:400;letter-spacing:0">Growth OS</span></div>
+    <div style="display:flex;align-items:center;gap:1.5rem">
+      <div class="dash-view-toggle">
+        <button class="view-btn active">All clients</button>
+        <button class="view-btn">My clients</button>
+      </div>
+      <div class="dash-user">
+        <div class="dash-avatar">HM</div>
+        <span class="dash-username">Howard Moggs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+
+    <!-- SIDEBAR -->
+    <div class="dash-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Pipeline</div>
+        <div class="sidebar-item active">All stages <span class="sidebar-count">24</span></div>
+        <div class="sidebar-item">Needs action <span class="sidebar-count urgent">6</span></div>
+        <div class="sidebar-item">Quick Read unconverted <span class="sidebar-count">4</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Pre-conversion</div>
+        <div class="sidebar-item">Partial submissions <span class="sidebar-count">3</span></div>
+        <div class="sidebar-item">SIGNAL quick read <span class="sidebar-count">5</span></div>
+        <div class="sidebar-item">SIGNAL full <span class="sidebar-count">4</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Post-conversion</div>
+        <div class="sidebar-item">Portal in progress <span class="sidebar-count">7</span></div>
+        <div class="sidebar-item">Workshop ready <span class="sidebar-count">2</span></div>
+        <div class="sidebar-item">Active engagement <span class="sidebar-count">3</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Admin</div>
+        <div class="sidebar-item">HubSpot sync log</div>
+        <div class="sidebar-item">Email templates</div>
+        <div class="sidebar-item">Settings</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+
+      <!-- STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-card urgent">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Needs action today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12</div>
+          <div class="stat-label">Active pre-conversion</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9</div>
+          <div class="stat-label">Portal in progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Workshop ready</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Active engagements</div>
+        </div>
+      </div>
+
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <span class="filter-label">Show:</span>
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Needs action</button>
+        <button class="filter-btn">Pre-conversion</button>
+        <button class="filter-btn">Post-conversion</button>
+        <button class="filter-btn">Stuck &gt;48h</button>
+        <input class="search-input" placeholder="Search agency or contact...">
+      </div>
+
+      <!-- PIPELINE TABLE -->
+      <table class="pipeline-table">
+        <thead>
+          <tr>
+            <th>Agency &amp; contact</th>
+            <th>Stage</th>
+            <th>Assigned CGO</th>
+            <th>Last activity</th>
+            <th>Days in stage</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+
+          <!-- PRE-CONVERSION -->
+          <tr class="section-row"><td colspan="6">Pre-conversion — prospects</td></tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Forge &amp; Co.</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="aec4cfc3c7cbeec8c1dcc9cbcfc0cacdc180cdc1c3">[email&nbsp;protected]</a> &nbsp;·&nbsp; 14 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#F3EEF9;color:#534AB7"><span class="stage-dot" style="background:var(--s1)"></span>Partial submission</span></td>
+            <td><span class="cgo-unassigned">Unassigned</span></td>
+            <td>2 days ago</td>
+            <td><span class="days-badge days-ok">2d</span></td>
+            <td><span class="status-ok">No action needed</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Alto Creative</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bfccdecddeffded3cbd0dccddadecbd6c9da91dcd0d2">[email&nbsp;protected]</a> &nbsp;·&nbsp; 22 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#E6F1FB;color:#185FA5"><span class="stage-dot" style="background:var(--s2)"></span>Quick Read submitted</span></td>
+            <td><span class="cgo-unassigned">Unassigned</span></td>
+            <td>5 days ago</td>
+            <td><span class="days-badge days-alert">5d</span></td>
+            <td><span class="needs-action"><span class="action-dot" style="background:#E8473F;border-radius:50%;display:inline-block"></span>Quick Read unconverted — follow up</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Meridian Studio</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="483c272508252d3a212c212926663b3c3d2c2127">[email&nbsp;protected]</a> &nbsp;·&nbsp; 38 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#E6F1FB;color:#0C447C"><span class="stage-dot" style="background:var(--s3)"></span>Full SIGNAL submitted</span></td>
+            <td><span class="cgo-unassigned">Unassigned</span></td>
+            <td>1 day ago</td>
+            <td><span class="days-badge days-ok">1d</span></td>
+            <td><span class="quickread-flag">Score: 62 · Getting There — review report</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Common Ground Agency</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="117d78627051727e7c7c7e7f76637e647f753f727e">[email&nbsp;protected]</a> &nbsp;·&nbsp; 11 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#E6F1FB;color:#0C447C"><span class="stage-dot" style="background:var(--s3)"></span>Full SIGNAL submitted</span></td>
+            <td><span class="cgo-unassigned">Unassigned</span></td>
+            <td>8 days ago</td>
+            <td><span class="days-badge days-alert">8d</span></td>
+            <td><span class="needs-action"><span class="action-dot" style="background:#E8473F;border-radius:50%;display:inline-block"></span>No outreach yet — 8 days idle</span></td>
+          </tr>
+
+          <!-- POST-CONVERSION -->
+          <tr class="section-row"><td colspan="6">Post-conversion — active clients</td></tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Agency X</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="660809030a0a032607010308051f1e4805090b">[email&nbsp;protected]</a> &nbsp;·&nbsp; 18 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#FDF6DC;color:#C9943A"><span class="stage-dot" style="background:var(--s4)"></span>Converted</span></td>
+            <td><span class="cgo-badge">Matt R.</span></td>
+            <td>Today</td>
+            <td><span class="days-badge days-ok">0d</span></td>
+            <td><span class="status-ok">Welcome email sent — awaiting Phase 1</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Parlor Creative</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="395d58577949584b55564b5a4b5c584d504f5c175a5654">[email&nbsp;protected]</a> &nbsp;·&nbsp; 29 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#FDF6DC;color:#B8720A"><span class="stage-dot" style="background:var(--s5)"></span>Phase 2 in progress</span></td>
+            <td><span class="cgo-badge">Sarah K.</span></td>
+            <td>3 days ago</td>
+            <td><span class="days-badge days-warn">3d</span></td>
+            <td><span class="needs-action"><span class="action-dot" style="background:#E8473F;border-radius:50%;display:inline-block"></span>Phase 2 stalled — no activity 3 days</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">North &amp; Sons</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c9aebbacae89a7a6bbbda1baa6a7bae7aaa6">[email&nbsp;protected]</a> &nbsp;·&nbsp; 45 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#FDF6DC;color:#B8720A"><span class="stage-dot" style="background:var(--s6)"></span>Phase 3 in progress</span></td>
+            <td><span class="cgo-badge">Howard M.</span></td>
+            <td>Yesterday</td>
+            <td><span class="days-badge days-ok">1d</span></td>
+            <td>
+              <div class="phase-progress">
+                <div class="phase-pip done"></div>
+                <div class="phase-pip done"></div>
+                <div class="phase-pip active"></div>
+                <span style="font-size:11px;color:var(--ink-soft);margin-left:4px">2/3 phases done</span>
+              </div>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Bellwether &amp; Partners</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3b505a4f5e7b595e57574c5e4f535e49155a5c5e555842">[email&nbsp;protected]</a> &nbsp;·&nbsp; 62 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#EBF5EE;color:#085041"><span class="stage-dot" style="background:var(--s8)"></span>Workshop ready</span></td>
+            <td><span class="cgo-badge">Matt R.</span></td>
+            <td>2 days ago</td>
+            <td><span class="days-badge days-ok">2d</span></td>
+            <td><span class="status-ok">Workshop 1 scheduled Mar 28</span></td>
+          </tr>
+
+          <tr>
+            <td>
+              <span class="agency-name">Openfield Creative</span>
+              <span class="agency-contact"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8ee4efe3ebfdcee1feebe0e8e7ebe2eaa0ede1">[email&nbsp;protected]</a> &nbsp;·&nbsp; 33 employees</span>
+            </td>
+            <td><span class="stage-badge" style="background:#F1EFE8;color:#5F5E5A"><span class="stage-dot" style="background:var(--s9)"></span>Active engagement</span></td>
+            <td><span class="cgo-badge">Sarah K.</span></td>
+            <td>Today</td>
+            <td><span class="days-badge days-ok">—</span></td>
+            <td><span class="on-track">Month 2 — Positioning workshops underway</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      <div class="anno" style="margin-top:1rem">
+        <strong>Pipeline table — developer notes</strong>
+        Rows are clickable — clicking any row opens the Client Record (View 2). Pre-conversion and post-conversion sections are visually separated by a section header row with a distinct background. "Needs action" status is auto-calculated: Quick Read unconverted after 3+ days, SIGNAL full submitted with no outreach after 3+ days, portal phase stalled with no activity after 48 hours. "Days in stage" counts calendar days since the row entered its current stage — not since last activity. Stage badges use a consistent color system (purple → blue → blue-dark → yellow → orange × 3 → green → gray). The "All clients" / "My clients" toggle in the top bar filters the table — "My clients" shows only rows where the logged-in user is the assigned CGO. Howard's account sees all rows in both modes.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<hr class="section-break" data-label="View 2 — Client Record (drill-in)">
+
+<!-- ═══════════════ CLIENT RECORD ═══════════════ -->
+<div class="record-shell">
+
+  <div class="record-header">
+    <div>
+      <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:.375rem">Client record</div>
+      <div class="record-agency">Parlor Creative</div>
+      <div class="record-meta"><a href="file:///cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8befeae5cbfbeaf9e7e4f9e8f9eeeaffe2fdeea5e8e4e6">[email&nbsp;protected]</a> &nbsp;·&nbsp; 29 employees &nbsp;·&nbsp; Assigned: Sarah K. &nbsp;·&nbsp; Converted Mar 12, 2026</div>
+    </div>
+    <div class="record-score">
+      <div class="record-score-num">54</div>
+      <div class="record-score-tier">Getting There</div>
+      <div style="margin-top:.5rem"><a class="signal-report-link" href="file:///Users/matthewanderson/Downloads/uncommon_dashboard_wireframe.html#">View full SIGNAL report →</a></div>
+    </div>
+  </div>
+
+  <div class="record-tabs">
+    <div class="record-tab active">Process status</div>
+    <div class="record-tab">Intelligence</div>
+    <div class="record-tab">Files &amp; uploads</div>
+    <div class="record-tab">Activity log</div>
+  </div>
+
+  <!-- TAB 1: PROCESS STATUS -->
+  <div class="record-body">
+
+    <div class="record-col">
+      <div class="record-section-title">Portal phase completion</div>
+      <div class="phase-list">
+        <div class="phase-row complete">
+          <div>
+            <div class="phase-name">Phase 1 — Head start</div>
+            <div class="phase-date">Completed Mar 13 &nbsp;·&nbsp; 2 fields updated</div>
+          </div>
+          <div class="phase-check check-done">✓</div>
+        </div>
+        <div class="phase-row in-progress">
+          <div>
+            <div class="phase-name">Phase 2 — Fill in the gaps</div>
+            <div class="phase-date">Started Mar 14 &nbsp;·&nbsp; 3 of 5 sections complete &nbsp;·&nbsp; Stalled 3 days</div>
+          </div>
+          <div class="phase-check check-active">→</div>
+        </div>
+        <div class="phase-row not-started">
+          <div>
+            <div class="phase-name">Phase 3 — Workshop prep</div>
+            <div class="phase-date">Not started</div>
+          </div>
+          <div class="phase-check check-pending">○</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem">
+        <div class="record-section-title">Phase 2 sub-section detail</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <tbody><tr style="background:var(--off-white)">
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);font-weight:500;color:var(--ink)">2A — The business</td>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);color:#2D7D46;font-weight:500">Complete</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);font-weight:500;color:var(--ink)">2B — Clients &amp; pipeline</td>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);color:#2D7D46;font-weight:500">Complete</td>
+          </tr>
+          <tr style="background:var(--off-white)">
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);font-weight:500;color:var(--ink)">2C — The team</td>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);color:#2D7D46;font-weight:500">Complete</td>
+          </tr>
+          <tr>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);font-weight:500;color:var(--ink)">2D — File uploads</td>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);color:#C9943A;font-weight:500">3 of 5 uploaded</td>
+          </tr>
+          <tr style="background:var(--off-white)">
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);font-weight:500;color:var(--ink)">2E — How you work</td>
+            <td style="padding:.5rem .75rem;border:1px solid var(--border);color:#888780;font-style:italic">Not started</td>
+          </tr>
+        </tbody></table>
+      </div>
+
+      <div style="margin-top:1rem">
+        <div class="record-section-title">Missing uploads</div>
+        <div style="font-size:12px;color:#C9943A;padding:.5rem .75rem;background:#FDF6DC;border:1px solid #FAC775;border-radius:3px;line-height:1.6">
+          Awaiting: Financials (3-year summary) &nbsp;·&nbsp; Competitive research<br>
+          <span style="color:var(--ink-soft)">Credentials deck, case studies, brand guidelines received ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="record-col">
+      <div class="record-section-title">Recent activity</div>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-dot yellow"></div>
+          <div class="activity-text">Phase 2 section 2C (Team) submitted</div>
+          <div class="activity-time">Mar 14</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text">Brand guidelines uploaded to Drive</div>
+          <div class="activity-time">Mar 14</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text">Credentials deck uploaded to Drive</div>
+          <div class="activity-time">Mar 13</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-text">Phase 1 submitted — 2 fields updated from SIGNAL</div>
+          <div class="activity-time">Mar 13</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-text">Welcome email sent — Phase 1 link delivered</div>
+          <div class="activity-time">Mar 12</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-text">Client converted from SIGNAL — Drive folder created</div>
+          <div class="activity-time">Mar 12</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--s1)"></div>
+          <div class="activity-text">Full SIGNAL submitted — score 54, Getting There</div>
+          <div class="activity-time">Mar 10</div>
+        </div>
+      </div>
+
+      <div style="margin-top:1rem">
+        <div class="record-section-title">Upcoming</div>
+        <div style="font-size:12px;color:var(--ink-mid);padding:.5rem .75rem;background:#EBF3FB;border:1px solid #B5D4F4;border-radius:3px;line-height:1.6">
+          Systems setup call &nbsp;·&nbsp; Mar 19 at 2pm EST<br>
+          Vision Workshop #1 &nbsp;·&nbsp; Target week of Mar 28 — <span style="color:#C9943A;font-weight:500">Phase 3 not yet started</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="anno" style="margin:0 1.5rem 1.5rem">
+    <strong>Process status tab — developer notes</strong>
+    Phase rows auto-update based on form submissions. "Stalled X days" is calculated from last activity timestamp on the phase. Sub-section detail table is specific to Phase 2 — shows granular completion per sub-section (2A through 2E). Missing uploads compares what's been uploaded against the required list and surfaces gaps. Activity log is a chronological event stream — auto-generated on every system event (submission, upload, email sent, conversion). Manual entries are not supported in V1 — this is a system log, not a notes field. Upcoming section pulls from a manually entered schedule (Howard or CGO enters session dates) and flags readiness issues automatically.
+  </div>
+</div>
+
+<!-- INTELLIGENCE TAB PREVIEW -->
+<div class="record-shell" style="margin-top:1rem">
+  <div style="padding:.75rem 1.5rem;background:var(--off-white);border-bottom:1px solid var(--border);font-size:12px;color:var(--ink-soft);font-style:italic">
+    Intelligence tab — shown below (second tab of Client Record)
+  </div>
+  <div class="record-body">
+
+    <div class="record-col">
+      <div class="record-section-title">SIGNAL scores by domain</div>
+      <div class="signal-domains">
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">Positioning &amp; Differentiation</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:42%;background:#D97B3A"></div></div>
+          <span class="signal-score-val">42</span>
+        </div>
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">Growth Strategy</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:28%;background:#E8473F"></div></div>
+          <span class="signal-score-val">28</span>
+        </div>
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">New Business Performance</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:61%;background:var(--yellow)"></div></div>
+          <span class="signal-score-val">61</span>
+        </div>
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">Financial Health</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:68%;background:var(--yellow)"></div></div>
+          <span class="signal-score-val">68</span>
+        </div>
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">Thought Leadership</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:35%;background:#D97B3A"></div></div>
+          <span class="signal-score-val">35</span>
+        </div>
+        <div class="signal-domain-row">
+          <span class="signal-domain-name">Team Health</span>
+          <div class="signal-bar-track"><div class="signal-bar-fill" style="width:78%;background:#4A90D9"></div></div>
+          <span class="signal-score-val">78</span>
+        </div>
+      </div>
+      <a class="signal-report-link" href="file:///Users/matthewanderson/Downloads/uncommon_dashboard_wireframe.html#">↗ Open full SIGNAL report in new tab</a>
+
+      <div style="margin-top:1.25rem">
+        <div class="record-section-title">Top 3 priorities from report</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem">
+          <div style="font-size:12px;color:var(--ink-mid);padding:.5rem .75rem;background:var(--off-white);border-left:3px solid #E8473F;border-radius:0 3px 3px 0">1. Rebuild positioning around the problem — not the services</div>
+          <div style="font-size:12px;color:var(--ink-mid);padding:.5rem .75rem;background:var(--off-white);border-left:3px solid #D97B3A;border-radius:0 3px 3px 0">2. Build a documented growth plan and pipeline infrastructure</div>
+          <div style="font-size:12px;color:var(--ink-mid);padding:.5rem .75rem;background:var(--off-white);border-left:3px solid var(--yellow);border-radius:0 3px 3px 0">3. Activate existing clients as a structured organic growth program</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="record-col">
+      <div class="record-section-title">Portal responses — key questions</div>
+      <div style="font-size:11px;color:var(--ink-soft);margin-bottom:.75rem">AI summary shown by default. Click to reveal original response.</div>
+
+      <div class="response-item">
+        <div class="response-q">State of the union — where is the agency right now?</div>
+        <div class="response-ai">Agency is in a transitional phase — strong creative output but reactive growth posture. Founder-dependent pipeline, no formal plan. Wants to move upmarket but unclear on differentiation.</div>
+        <span class="response-toggle" onclick="toggleRaw(this)">Show original response ↓</span>
+        <div class="response-raw">"Honestly we're at a crossroads. We've had a great run creatively but I feel like we keep pitching the same kinds of brands at the same budget levels and I know we're capable of more. The team is strong but new business falls on me and I can't keep doing it on top of everything else. We need a plan and we need a POV that actually makes us stand out."</div>
+      </div>
+
+      <div class="response-item">
+        <div class="response-q">Most common problem you solve (QP2 + 2E.1 depth)</div>
+        <div class="response-ai">Clients with strong products but weak brand presence — particularly challenger brands trying to break through in crowded categories. Original SIGNAL answer was vague; portal response was significantly more specific.</div>
+        <span class="response-toggle" onclick="toggleRaw(this)">Show original response ↓</span>
+        <div class="response-raw">"We tend to work with brands that have a really good product but nobody knows about them yet, or they did know but the brand got stale. A lot of challenger CPG, some DTC. The problem is usually that they look like everyone else in the category and they're spending money on media but the creative isn't doing any work."</div>
+      </div>
+
+      <div class="response-item">
+        <div class="response-q">What keeps you up at night?</div>
+        <div class="response-ai">Client concentration risk — top 2 clients represent ~65% of revenue. One relationship is showing signs of strain. Secondary concern is talent retention if growth stalls.</div>
+        <span class="response-toggle" onclick="toggleRaw(this)">Show original response ↓</span>
+        <div class="response-raw">"Losing one of our big two clients. They're about 65% of our revenue combined and one of them has been harder to manage lately — not sure if they're going to renew. If that goes sideways we're in real trouble. Also just worried about keeping our best people if we don't give them more interesting work."</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="anno" style="margin:0 1.5rem 1.5rem">
+    <strong>Intelligence tab — developer notes</strong>
+    SIGNAL domain scores pull directly from the scoring engine via API — these are live values, not re-entered manually. "Open full report" links to the unique report URL generated on submission. The response viewer shows AI-summarized versions by default (generated by Prompt D from the diagnostic spec). "Show original response" toggle reveals the verbatim text submitted in the portal form — this is stored as raw text in the database, never overwritten by the AI summary. Both versions must be stored. The AI summary is for quick scanning; the raw response is for pre-session prep when nuance matters. Key questions shown here are curated — the most strategically important ones from the portal. All responses are accessible; these are surfaced by priority. The inconsistency flags from SIGNAL (where self-report diverged from AI scrape) should also appear here as a callout.
+  </div>
+</div>
+
+<hr class="section-break" data-label="System Logic — HubSpot Webhooks">
+
+<!-- HUBSPOT WEBHOOK MAP -->
+<div style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.5rem;margin-bottom:1.5rem">
+  <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.5rem">HubSpot webhook trigger map</div>
+  <div style="font-size:12px;color:var(--ink-soft);margin-bottom:1rem">These are the milestones that fire a webhook to HubSpot automatically. All other CRM activity (follow-up sequences, deal tracking, relationship notes) is managed in HubSpot directly.</div>
+  <div class="webhook-grid">
+    <div class="webhook-item">
+      <div class="webhook-trigger">Email captured in SIGNAL</div>
+      <div class="webhook-action">Create contact in HubSpot with email, agency name, SIGNAL start date. Deal created in pipeline at "SIGNAL In Progress" stage.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">SIGNAL submitted (Quick Read or Full)</div>
+      <div class="webhook-action">Update contact: score, tier, path taken, top 3 priority labels, submission date. Move deal to "SIGNAL Complete" stage.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">Client converted</div>
+      <div class="webhook-action">Move deal to "Client — Onboarding" stage. Log conversion date. Trigger internal notification to Howard.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">Phase 1 submitted</div>
+      <div class="webhook-action">Log Phase 1 completion date to contact record. Flag any SIGNAL fields that were updated/corrected.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">Phase 2 submitted</div>
+      <div class="webhook-action">Log Phase 2 completion date. Flag missing uploads if any. Update contact with named clients and pipeline value if captured.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">Phase 3 submitted</div>
+      <div class="webhook-action">Log Phase 3 completion date. Update deal stage to "Workshop Ready." Trigger notification to assigned CGO.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">Workshop 1 complete (manual trigger)</div>
+      <div class="webhook-action">Howard or CGO manually marks workshop complete in dashboard. Fires webhook to move deal to "Active Engagement" in HubSpot.</div>
+    </div>
+    <div class="webhook-item">
+      <div class="webhook-trigger">48-hour stall detected</div>
+      <div class="webhook-action">Log stall event to HubSpot contact timeline. Does not move deal stage — informational only. Dashboard surfaces visual flag.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-break" data-label="User Modes — Howard vs. CGO">
+
+<!-- USER MODES -->
+<div class="user-modes">
+  <div class="mode-card howard">
+    <div class="mode-title">Howard Moggs — Founder</div>
+    <div class="mode-role">Full pipeline access · All clients · All stages</div>
+    <div class="mode-feature">Sees all pre-conversion leads (partial, Quick Read, Full SIGNAL)</div>
+    <div class="mode-feature">Sees all post-conversion clients across all CGOs</div>
+    <div class="mode-feature">"All clients" and "My clients" toggle available</div>
+    <div class="mode-feature">Can assign or reassign CGO to any client</div>
+    <div class="mode-feature">Can manually mark workshop complete</div>
+    <div class="mode-feature">Can access admin section (HubSpot sync log, settings)</div>
+    <div class="mode-feature">Sees "Needs action" count across entire pipeline</div>
+    <div class="mode-feature">Can view all client records in full detail</div>
+  </div>
+  <div class="mode-card cgo">
+    <div class="mode-title">Assigned CGO</div>
+    <div class="mode-role">Filtered access · Assigned clients only · Post-conversion</div>
+    <div class="mode-feature">Default view shows only their assigned clients</div>
+    <div class="mode-feature">Can toggle to see pre-conversion leads (read-only)</div>
+    <div class="mode-feature">Full access to client records for their assigned clients</div>
+    <div class="mode-feature">Can view Intelligence tab, raw responses, SIGNAL report</div>
+    <div class="mode-feature">Can mark sub-tasks complete within a phase</div>
+    <div class="mode-feature">Cannot reassign clients or access admin section</div>
+    <div class="mode-feature">Receives notification when Phase 3 is submitted</div>
+    <div class="mode-feature">Can enter upcoming session dates for their clients</div>
+  </div>
+</div>
+
+<div class="anno" style="margin-top:1rem">
+  <strong>Authentication — developer notes</strong>
+  This is an internal tool — no public access. Recommend simple email/password auth or Google SSO (since the team already uses Google Workspace). Two roles only: Admin (Howard) and CGO. Role is set manually by Howard when a new team member is added. No self-registration. Session tokens expire after 24 hours of inactivity.
+</div>
+
+<hr class="section-break" data-label="Session Persistence — Returning Users">
+
+<div style="background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.5rem">
+  <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.75rem">Session persistence — email as primary identifier</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+    <div style="padding:.875rem 1rem;background:var(--off-white);border-radius:3px;border:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:.375rem">First visit</div>
+      <div style="font-size:12px;color:var(--ink-soft);line-height:1.5">User enters name + email + agency in the first 3 fields. A session record is created keyed to their email. All subsequent answers are stored against this record.</div>
+    </div>
+    <div style="padding:.875rem 1rem;background:var(--off-white);border-radius:3px;border:1px solid var(--border)">
+      <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:.375rem">Return visit</div>
+      <div style="font-size:12px;color:var(--ink-soft);line-height:1.5">User enters their email. System looks up existing session. UI says: "Welcome back — pick up where you left off." Progress restored exactly. Works across devices and browsers.</div>
+    </div>
+    </div></div></div></body></html>
